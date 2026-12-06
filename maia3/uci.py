@@ -69,13 +69,13 @@ def parse_args(argv=None):
     parser.add_argument("--seed", type=int, default=int(time.time()))
 
     # Inference behavior
-    parser.add_argument("--elo", type=int, default=1500, help="Default Elo for both self and opponent (override via UCI 'setoption name SelfElo/OppoElo')")
+    parser.add_argument("--elo", type=int, default=600, help="Default Elo for both self and opponent (override via UCI 'setoption name SelfElo/OppoElo')")
     parser.add_argument("--temperature", type=float, default=1.0, help="Sampling temperature on the move policy. 0 = argmax")
-    parser.add_argument("--top-p", "--top_p", dest="top_p", type=float, default=1.0, help="Nucleus sampling threshold (1.0 = disabled)")
+    parser.add_argument("--top-p", "--top_p", dest="top_p", type=float, default=0.95, help="Nucleus sampling threshold (1.0 = disabled)")
     parser.add_argument("--multipv", "--multi-pv", dest="multipv",
                         type=int, default=5,
                         help="Number of candidate moves to emit as standard UCI MultiPV info lines")
-    parser.add_argument("--use-uci-history", "--use_uci_history", dest="use_uci_history", action="store_true", default=False,
+    parser.add_argument("--use-uci-history", "--use_uci_history", dest="use_uci_history", action="store_true", default=True,
                         help="Rebuild board history from UCI 'position ... moves' commands. When off, the current position is repeated to fill history")
 
     # Data / tokenization (must match the checkpoint)
