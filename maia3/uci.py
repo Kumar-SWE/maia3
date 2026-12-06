@@ -16,6 +16,7 @@ import sys
 from collections import deque
 
 import chess
+import time
 import torch
 from torch.amp import autocast
 
@@ -65,7 +66,7 @@ def parse_args(argv=None):
                         action="store_true", default=False,
                         help="List built-in Maia3 model aliases and exit")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=int(time.time()))
 
     # Inference behavior
     parser.add_argument("--elo", type=int, default=1500, help="Default Elo for both self and opponent (override via UCI 'setoption name SelfElo/OppoElo')")
